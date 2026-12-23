@@ -1,62 +1,123 @@
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ہم ہیں قرآن و احادیث والے — اومیگاہ پریمیم</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ہم ہیں قرآن و احادیث والے</title>
+
+  <!-- WhatsApp / Facebook Link Preview (Open Graph) -->
+  <meta property="og:title" content="ہم ہیں قرآن و احادیث والے" />
+  <meta property="og:description" content="اومیگاہ پریمیم — قسط نمبر 60: گناہ کے بعد اللہ کی معافی (سورۃ البقرہ — آیت 52) | ترتیب و تحقیق: ابو عمر محمد خالد" />
+  <meta property="og:image" content="https://abuumer127-ui.github.io/quran-ahadees-/logo.png" />
+  <meta property="og:url" content="https://abuumer127-ui.github.io/quran-ahadees-/" />
+  <meta property="og:type" content="website" />
+
   <style>
-    body {
-      font-family: sans-serif;
-      background: #0f3d2e;
-      color: #f4f7f5;
+    * {
+      box-sizing: border-box;
       margin: 0;
-      padding: 24px;
+      padding: 0;
+    }
+    body {
+      font-family: "Noto Nastaliq Urdu", "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: #0e3b2e;
+      color: #f7f4eb;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
       text-align: center;
     }
     .card {
-      max-width: 600px;
-      margin: 40px auto;
-      background: #17523f;
-      padding: 28px;
-      border-radius: 14px;
+      background-color: #17523f;
+      border: 1px solid rgba(230, 184, 76, 0.35);
+      border-radius: 16px;
+      padding: 32px 24px;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
-    .btn {
-      display: inline-block;
-      margin-top: 16px;
-      padding: 12px 22px;
-      background: #e6b84c;
-      color: #0f3d2e;
+    .logo {
+      width: 110px;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid #e6b84c;
+      margin-bottom: 16px;
+      background-color: #0e3b2e;
+    }
+    h1 {
+      font-size: 24px;
+      color: #ffffff;
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+    .subtitle {
+      font-size: 14px;
+      color: #e6dfd1;
+      line-height: 1.8;
+      margin-bottom: 6px;
+    }
+    .author {
+      font-size: 13px;
+      color: #e6b84c;
+      margin-bottom: 24px;
+    }
+    .btn-primary {
+      display: block;
+      width: 100%;
+      background-color: #e6b84c;
+      color: #0e3b2e;
       text-decoration: none;
-      border-radius: 8px;
       font-weight: bold;
+      font-size: 15px;
+      padding: 13px 18px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      transition: opacity 0.2s ease;
     }
-    .social {
-      margin-top: 20px;
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+    .btn-row {
       display: flex;
       gap: 10px;
-      justify-content: center;
       flex-wrap: wrap;
+      justify-content: center;
     }
-    .social a {
-      color: #f4f7f5;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      padding: 8px 14px;
-      border-radius: 8px;
+    .btn-secondary {
+      flex: 1;
+      min-width: 110px;
+      background-color: transparent;
+      color: #f7f4eb;
+      border: 1px solid rgba(247, 244, 235, 0.45);
       text-decoration: none;
+      font-size: 13px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      transition: background-color 0.2s ease;
+    }
+    .btn-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.1);
     }
   </style>
 </head>
 <body>
   <div class="card">
+    <img src="logo.png" alt="ہم ہیں قرآن و احادیث والے" class="logo" />
     <h1>ہم ہیں قرآن و احادیث والے</h1>
-    <p>اومیگاہ پریمیم — قسط نمبر 60: گناہ کے بعد اللہ کی معافی (سورۃ البقرہ — آیت 52)</p>
-    <p>ترتیب و تحقیق: ابو عمر محمد خالد</p>
-    <a class="btn" href="https://raw.githubusercontent.com/abuumer127-ui/quran-ahadees-/main/abu-umer-qist-112.pdf" target="_blank" rel="noopener">
+    <p class="subtitle">اومیگاہ پریمیم — قسط نمبر 60: گناہ کے بعد اللہ کی معافی (سورۃ البقرہ — آیت 52)</p>
+    <p class="author">ترتیب و تحقیق: ابو عمر محمد خالد</p>
+
+    <a class="btn-primary" href="https://raw.githubusercontent.com/abuumer127-ui/quran-ahadees-/main/abu-umer-qist-112.pdf" target="_blank" rel="noopener">
       PDF کھولیں یا ڈاؤن لوڈ کریں
     </a>
-    <div class="social">
-      <a href="https://www.facebook.com/share/1FycMybFkf/" target="_blank" rel="noopener">فیس بُک</a>
-      <a href="https://chat.whatsapp.com/HPYdL1kSdSh7IZ5sV31JPC?s=cl&p=a&iam=2" target="_blank" rel="noopener">واٹس ایپ گروپ</a>
+
+    <div class="btn-row">
+      <a class="btn-secondary" href="https://www.facebook.com/share/1FycMybFkf/" target="_blank" rel="noopener">فیس بُک</a>
+      <a class="btn-secondary" href="https://chat.whatsapp.com/HPYdL1kSdSh7IZ5sV31JPC?s=cl&p=a&iam=2" target="_blank" rel="noopener">واٹس ایپ گروپ</a>
+      <a class="btn-secondary" href="https://gemini.google.com/share/842c9d8485d4b54e98e3215c9737fab1?skid=55c732fb-88e1-4efc-8a9f-9f460586c3c7" target="_blank" rel="noopener">جیمنائی لنک</a>
     </div>
   </div>
 </body>
