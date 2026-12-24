@@ -14,31 +14,50 @@
   {
     "id": "sihah-1",
     "category": "sihah",
-    "title": "صحیح البخاری"
+    "title": "صحیح البخاری",
+    "note": "اردو سرچ سافٹ ویئر لنک",
+    "url": "https://share.google/5WTbB21uNzm7PiJJU"
   },
   {
     "id": "sihah-2",
     "category": "sihah",
-    "title": "صحیح مسلم"
+    "title": "صحیح مسلم",
+    "note": "اردو سرچ سافٹ ویئر لنک",
+    "url": "https://share.google/5WTbB21uNzm7PiJJU"
   },
   {
     "id": "sihah-3",
     "category": "sihah",
-    "title": "سنن ابی داؤد"
+    "title": "سنن ابی داؤد",
+    "note": "اردو سرچ سافٹ ویئر لنک",
+    "url": "https://share.google/5WTbB21uNzm7PiJJU"
   },
   {
     "id": "sihah-4",
     "category": "sihah",
-    "title": "جامع الترمذی"
+    "title": "جامع الترمذی",
+    "note": "اردو سرچ سافٹ ویئر لنک",
+    "url": "https://share.google/5WTbB21uNzm7PiJJU"
   },
   {
     "id": "sihah-5",
     "category": "sihah",
-    "title": "سنن النسائی"
+    "title": "سنن النسائی",
+    "note": "اردو سرچ سافٹ ویئر لنک",
+    "url": "https://share.google/5WTbB21uNzm7PiJJU"
   },
   {
     "id": "sihah-6",
     "category": "sihah",
-    "title": "سنن ابن ماجہ"
+    "title": "سنن ابن ماجہ",
+    "note": "اردو سرچ سافٹ ویئر لنک",
+    "url": "https://share.google/5WTbB21uNzm7PiJJU"
+  },
+  {
+    "id": "tafsir-ibn-kathir",
+    "category": "tafsir",
+    "title": "تفسیر ابن کثیر",
+    "note": "قرآن و احادیث کے ساتھ منسلک حوالہ",
+    "url": "https://share.google/5WTbB21uNzm7PiJJU"
   }
 ]
