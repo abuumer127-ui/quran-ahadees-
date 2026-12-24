@@ -10,5 +10,53 @@
     "category": "rajab",
     "title": "قسط نمبر 113",
     "pdf": "abu-umer-qist-113.pdf"
+ 
+
+}
+[
+  {
+    "id": "112",
+    "category": "rajab",
+    "title": "قسط نمبر 112",
+    "pdf": "abu-umer-qist-112.pdf"
+  },
+  {
+    "id": "113",
+    "category": "rajab",
+    "title": "قسط نمبر 113",
+    "pdf": "abu-umer-qist-113.pdf"
+  },
+  {
+    "id": "sihah-1",
+    "category": "sihah",
+    "title": "صحیح البخاری"
+  },
+  {
+    "id": "sihah-2",
+    "category": "sihah",
+    "title": "صحیح مسلم"
+  },
+  {
+    "id": "sihah-3",
+    "category": "sihah",
+    "title": "سنن ابی داؤد"
+  },
+  {
+    "id": "sihah-4",
+    "category": "sihah",
+    "title": "جامع الترمذی"
+  },
+  {
+    "id": "sihah-5",
+    "category": "sihah",
+    "title": "سنن النسائی"
+  },
+  {
+    "id": "sihah-6",
+    "category": "sihah",
+    "title": "سنن ابن ماجہ"
   }
+]
+
+  
 ]
