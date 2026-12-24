@@ -4,237 +4,266 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ہم ہیں قرآن و احادیث والے</title>
-
-  <!-- WhatsApp / Facebook Link Preview (Open Graph) -->
-  <meta property="og:title" content="ہم ہیں قرآن و احادیث والے" />
-  <meta property="og:description" content="اومیگاہ پریمیم — قسط نمبر 60: گناہ کے بعد اللہ کی معافی (سورۃ البقرہ — آیت 52) | ترتیب و تحقیق: ابو عمر محمد خالد" />
-  <meta property="og:image" content="https://abuumer127-ui.github.io/quran-ahadees-/1798090049888.jpg" />
-  <meta property="og:url" content="https://abuumer127-ui.github.io/quran-ahadees-/" />
-  <meta property="og:type" content="website" />
-
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    :root {
+      --bg: #0e3b2e;
+      --card: #124737;
+      --gold: #e6b84c;
+      --text: #f7f4eb;
+      --muted: #e6dfd1;
+      --dark: #0e3b2e;
     }
+    * { box-sizing: border-box; }
     body {
-      font-family: "Noto Nastaliq Urdu", "Segoe UI", Tahoma, Arial, sans-serif;
-      background-color: #0e3b2e;
-      color: #f7f4eb;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .hero {
+      background: var(--card);
+      border: 1px solid rgba(230, 184, 76, 0.55);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
       text-align: center;
     }
-    .card {
-      background-color: #17523f;
-      border: 1px solid rgba(230, 184, 76, 0.35);
-      border-radius: 16px;
-      padding: 32px 24px;
-      max-width: 440px;
-      width: 100%;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      color: var(--gold);
     }
-    .logo {
-      width: 110px;
-      height: 110px;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 2px solid #e6b84c;
-      margin-bottom: 16px;
-      background-color: #0e3b2e;
-    }
-    h1 {
-      font-size: 24px;
-      color: #ffffff;
-      margin-bottom: 10px;
-      line-height: 1.6;
-    }
-    .subtitle {
-      font-size: 14px;
-      color: #e6dfd1;
-      line-height: 1.8;
-      margin-bottom: 6px;
-    }
-    .author {
+    .hero p {
+      margin: 0 0 12px;
       font-size: 13px;
-      color: #e6b84c;
-      margin-bottom: 24px;
-    }
-    .btn-primary {
-      display: block;
-      width: 100%;
-      background-color: #e6b84c;
-      color: #0e3b2e;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 15px;
-      padding: 13px 18px;
-      border-radius: 8px;
-      margin-bottom: 14px;
-      transition: opacity 0.2s ease;
-    }
-    .btn-primary:hover {
-      opacity: 0.9;
+      color: var(--muted);
     }
     .btn-row {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       justify-content: center;
     }
     .btn-secondary {
-      flex: 1;
-      min-width: 110px;
-      background-color: transparent;
-      color: #f7f4eb;
-      border: 1px solid rgba(247, 244, 235, 0.45);
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--gold);
+      color: var(--text);
       text-decoration: none;
       font-size: 13px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      transition: background-color 0.2s ease;
     }
-    .btn-secondary:hover {
-      background-color: rgba(255, 255, 255, 0.1);
+    .btn-gold {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: var(--gold);
+      color: var(--dark);
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+    .form-box {
+      display: none;
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+      background: #0b2f24;
+    }
+    .form-box label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin: 8px 0 4px;
+    }
+    .form-box input,
+    .form-box select,
+    .form-box textarea {
+      width: 100%;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid var(--gold);
+      background: var(--bg);
+      color: var(--text);
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      flex: 1 1 30%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--gold);
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .tab-btn.active {
+      background: var(--gold);
+      color: var(--dark);
+      font-weight: bold;
+    }
+    .card {
+      border: 1px solid rgba(230, 184, 76, 0.45);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: rgba(0, 0, 0, 0.2);
+    }
+    .card-title {
+      font-weight: bold;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .card-note {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    .card a {
+      color: #ffffff;
+      text-decoration: underline;
+      margin-left: 12px;
+      font-size: 13px;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <img src="logo.png" alt="ہم ہیں قرآن و احادیث والے" class="logo" />
-    <h1>ہم ہیں قرآن و احادیث والے</h1>
-    <p class="subtitle">اومیگاہ پریمیم — قسط نمبر 60: گناہ کے بعد اللہ کی معافی (سورۃ البقرہ — آیت 52)</p>
-    <p class="author">ترتیب و تحقیق: ابو عمر محمد خالد</p>
-
-    <a class="btn-primary" href="https://raw.githubusercontent.com/abuumer127-ui/quran-ahadees-/main/abu-umer-qist-112.pdf" target="_blank" rel="noopener">
-      PDF کھولیں یا ڈاؤن لوڈ کریں
-    </a>
-
-    <div class="btn-row">
-      <a class="btn-secondary" href="https://www.facebook.com/share/1FycMybFkf/" target="_blank" rel="noopener">فیس بُک</a>
-      <a class="btn-secondary" href="https://chat.whatsapp.com/HPYdL1kSdSh7IZ5sV31JPC?s=cl&p=a&iam=2" target="_blank" rel="noopener">واٹس ایپ گروپ</a>
-      <a class="btn-secondary" href="https://gemini.google.com/share/842c9d8485d4b54e98e3215c9737fab1?skid=55c732fb-88e1-4efc-8a9f-9f460586c3c7" target="_blank" rel="noopener">جیمنائی لنک</a>
-    </div>
-  </div>
-<!-- ٹیبز اور قسطوں کا حصہ (لے آؤٹ فکس کے ساتھ) -->
-<div style="clear:both; width:100%; max-width:520px; margin:20px auto 0; text-align:right; direction:rtl; box-sizing:border-box;">
-  <!-- نیا پیغام / قسط شامل کرنے کا بٹن -->
-  <button id="toggle-form-btn" style="width:100%; background:#e6b84c; color:#0e3b2e; border:none; border-radius:8px; padding:12px; font-weight:bold; font-size:15px; cursor:pointer; margin-bottom:14px;">
-    + نئی قسط / دینی پیغام شامل کریں
-  </button>
-
-  <!-- JSON جنریٹر فارم (شروع میں چھپا ہوا) -->
-  <div id="add-form-box" style="display:none; border:1px solid #e6b84c; border-radius:10px; padding:14px; margin-bottom:16px; background:#0b2f24; box-sizing:border-box;">
-    <div style="color:#e6b84c; font-weight:bold; margin-bottom:10px;">نئی قسط یا کتاب کا ڈیٹا تیار کریں</div>
-
-    <label style="display:block; font-size:13px; color:#e6dfd1; margin-bottom:4px;">کیٹیگری منتخب کریں:</label>
-    <select id="f-cat" style="width:100%; padding:8px; border-radius:6px; border:1px solid #e6b84c; margin-bottom:10px; box-sizing:border-box;">
-      <option value="quran">قرآن مجید</option>
-      <option value="rajab">تحقیقی سلسلہ (رجب)</option>
-      <option value="salaf">اقوالِ سلف</option>
-      <option value="sihah">صحاحِ ستہ</option>
-    </select>
-
-    <label style="display:block; font-size:13px; color:#e6dfd1; margin-bottom:4px;">قسط یا کتاب نمبر (id):</label>
-    <input id="f-id" type="text" placeholder="مثال: sihah-1 یا 126" style="width:100%; padding:8px; border-radius:6px; border:1px solid #e6b84c; margin-bottom:10px; box-sizing:border-box;">
-
-    <label style="display:block; font-size:13px; color:#e6dfd1; margin-bottom:4px;">عنوان (title):</label>
-    <input id="f-title" type="text" placeholder="مثال: صحیح البخاری" style="width:100%; padding:8px; border-radius:6px; border:1px solid #e6b84c; margin-bottom:10px; box-sizing:border-box;">
-
-    <label style="display:block; font-size:13px; color:#e6dfd1; margin-bottom:4px;">PDF فائل کا نام (اختیاری):</label>
-    <input id="f-pdf" type="text" placeholder="مثال: sahih-al-bukhari.pdf" style="width:100%; padding:8px; border-radius:6px; border:1px solid #e6b84c; margin-bottom:12px; box-sizing:border-box;">
-
-    <button id="gen-json-btn" style="width:100%; background:#ffffff; color:#0e3b2e; border:none; border-radius:6px; padding:10px; font-weight:bold; cursor:pointer;">
-      JSON تیار اور کاپی کریں
-    </button>
-
-    <textarea id="json-output" readonly style="display:none; width:100%; height:110px; margin-top:10px; border-radius:6px; padding:8px; font-family:monospace; font-size:12px; direction:ltr; box-sizing:border-box;"></textarea>
-    <div id="copy-msg" style="font-size:12px; color:#a3e635; margin-top:6px;"></div>
-  </div>
-
-  <!-- ٹیبز کے بٹن -->
-  <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
-    <button class="tab-btn" data-cat="all" style="flex:1 1 30%; padding:10px; border-radius:8px; border:1px solid #e6b84c; background:#e6b84c; color:#0e3b2e; font-weight:bold; cursor:pointer;">سب</button>
-    <button class="tab-btn" data-cat="quran" style="flex:1 1 30%; padding:10px; border-radius:8px; border:1px solid #e6b84c; background:transparent; color:#f7f4eb; cursor:pointer;">قرآن مجید</button>
-    <button class="tab-btn" data-cat="rajab" style="flex:1 1 30%; padding:10px; border-radius:8px; border:1px solid #e6b84c; background:transparent; color:#f7f4eb; cursor:pointer;">تحقیقی سلسلہ (رجب)</button>
-    <button class="tab-btn" data-cat="salaf" style="flex:1 1 45%; padding:10px; border-radius:8px; border:1px solid #e6b84c; background:transparent; color:#f7f4eb; cursor:pointer;">اقوالِ سلف</button>
-    <button class="tab-btn" data-cat="sihah" style="flex:1 1 45%; padding:10px; border-radius:8px; border:1px solid #e6b84c; background:transparent; color:#f7f4eb; cursor:pointer;">صحاحِ ستہ</button>
-  </div>
-
-  <!-- قسطوں / کتابوں کی فہرست -->
-  <div id="programs-list"></div>
-</div>
-
-<script>
-  let allItems = [];
-
-  function renderItems(cat) {
-    const box = document.getElementById("programs-list");
-    const filtered = cat === "all" ? allItems : allItems.filter(i => i.category === cat);
-    if (!filtered.length) {
-      box.innerHTML = `<div style="color:#e6dfd1; font-size:14px; padding:10px; text-align:center;">اس سیکشن میں ابھی کوئی مواد شامل نہیں ہے۔</div>`;
-      return;
-    }
-    box.innerHTML = filtered.map(item => `
-      <div style="border:1px solid rgba(230,184,76,0.45); border-radius:10px; padding:12px; margin-bottom:10px; background:#0e3b2e;">
-        <div style="font-weight:bold; color:#e6b84c; margin-bottom:6px;">${item.title}</div>
-        ${item.pdf ? `<a href="./${item.pdf}" target="_blank" style="color:#ffffff; text-decoration:underline; font-size:13px;">PDF کھولیں</a>` : ""}
+  <div class="wrap">
+    <div class="hero">
+      <h1>ہم ہیں قرآن و احادیث والے</h1>
+      <p>اومیگاہ پریمیم — ترتیب و تحقیق: ابو عمر محمد خالد</p>
+      <div class="btn-row">
+        <a class="btn-secondary" href="./abu-umer-qist-112.pdf" target="_blank" rel="noopener">قسط 112 PDF</a>
+        <a class="btn-secondary" href="https://www.facebook.com/share/1FycMybFkF/" target="_blank" rel="noopener">فیس بک</a>
+        <a class="btn-secondary" href="https://chat.whatsapp.com/HPYdL1kSdSh7IZ5sV31JPC?s=cl&p=a&iam=2" target="_blank" rel="noopener">واٹس ایپ گروپ</a>
       </div>
-    `).join("");
-  }
+    </div>
 
-  fetch("./programs.json")
-    .then(r => r.json())
-    .then(items => {
-      allItems = items;
-      renderItems("all");
-    })
-    .catch(() => {
-      document.getElementById("programs-list").innerText = "پروگرامز لوڈ نہیں ہو سکے۔";
-    });
+    <button id="toggle-form-btn" class="btn-gold">+ نئی قسط / دینی پیغام شامل کریں</button>
 
-  document.querySelectorAll(".tab-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".tab-btn").forEach(b => {
-        b.style.background = "transparent";
-        b.style.color = "#f7f4eb";
-        b.style.fontWeight = "normal";
+    <div id="add-form-box" class="form-box">
+      <div style="color:var(--gold); font-weight:bold;">نئی قسط یا کتاب کا ڈیٹا تیار کریں</div>
+      <label for="f-cat">کیٹیگری منتخب کریں</label>
+      <select id="f-cat">
+        <option value="quran">قرآن مجید</option>
+        <option value="rajab">تحقیقی سلسلہ (رجب)</option>
+        <option value="salaf">اقوال سلف</option>
+        <option value="sihah">صحاح ستہ</option>
+        <option value="tafsir">تفسیر ابن کثیر</option>
+      </select>
+
+      <label for="f-id">قسط یا کتاب نمبر (id)</label>
+      <input id="f-id" type="text" placeholder="مثال: tafsir-ibn-kathir" />
+
+      <label for="f-title">عنوان (title)</label>
+      <input id="f-title" type="text" placeholder="مثال: تفسیر ابن کثیر" />
+
+      <label for="f-pdf">PDF فائل کا نام (اختیاری)</label>
+      <input id="f-pdf" type="text" placeholder="مثال: abu-umer-qist-112.pdf" />
+
+      <label for="f-url">لنک / سافٹ ویئر URL (اختیاری)</label>
+      <input id="f-url" type="text" placeholder="https://..." />
+
+      <label for="f-note">مختصر نوٹ (اختیاری)</label>
+      <input id="f-note" type="text" placeholder="مختصر وضاحت" />
+
+      <button id="gen-json-btn" class="btn-gold" style="background:#ffffff; margin-top:10px;">JSON تیار اور کاپی کریں</button>
+      <textarea id="json-output" readonly style="display:none; height:110px; direction:ltr; font-family:monospace;"></textarea>
+      <div id="copy-msg" style="font-size:12px; color:#a3e635; margin-top:6px;"></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-cat="all">سب</button>
+      <button class="tab-btn" data-cat="quran">قرآن مجید</button>
+      <button class="tab-btn" data-cat="rajab">تحقیقی سلسلہ (رجب)</button>
+      <button class="tab-btn" data-cat="salaf">اقوال سلف</button>
+      <button class="tab-btn" data-cat="sihah">صحاح ستہ</button>
+      <button class="tab-btn" data-cat="tafsir" style="flex-basis:100%;">تفسیر ابن کثیر</button>
+    </div>
+
+    <div id="programs-list"></div>
+  </div>
+
+  <script>
+    let allItems = [];
+
+    function renderItems(cat) {
+      const box = document.getElementById("programs-list");
+      const filtered = cat === "all" ? allItems : allItems.filter(i => i.category === cat);
+      if (!filtered.length) {
+        box.innerHTML = '<div class="card" style="text-align:center; color:var(--muted);">اس سیکشن میں ابھی کوئی مواد شامل نہیں ہے۔</div>';
+        return;
+      }
+      box.innerHTML = filtered.map(item => `
+        <div class="card">
+          <div class="card-title">${item.title || ""}</div>
+          ${item.note ? `<div class="card-note">${item.note}</div>` : ""}
+          ${item.pdf ? `<a href="./${item.pdf}" target="_blank" rel="noopener">PDF کھولیں</a>` : ""}
+          ${item.url ? `<a href="${item.url}" target="_blank" rel="noopener" style="color:#e6b84c;">سرچ / لنک کھولیں</a>` : ""}
+        </div>
+      `).join("");
+    }
+
+    fetch("./programs.json")
+      .then(r => r.json())
+      .then(items => {
+        allItems = Array.isArray(items) ? items : [];
+        renderItems("all");
+      })
+      .catch(() => {
+        document.getElementById("programs-list").innerHTML =
+          '<div class="card" style="text-align:center;">پروگرامز لوڈ نہیں ہو سکے۔</div>';
       });
-      btn.style.background = "#e6b84c";
-      btn.style.color = "#0e3b2e";
-      btn.style.fontWeight = "bold";
-      renderItems(btn.dataset.cat);
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderItems(btn.dataset.cat);
+      });
     });
-  });
 
-  document.getElementById("toggle-form-btn").addEventListener("click", () => {
-    const f = document.getElementById("add-form-box");
-    f.style.display = f.style.display === "none" ? "block" : "none";
-  });
+    document.getElementById("toggle-form-btn").addEventListener("click", () => {
+      const f = document.getElementById("add-form-box");
+      f.style.display = f.style.display === "block" ? "none" : "block";
+    });
 
-  document.getElementById("gen-json-btn").addEventListener("click", () => {
-    const cat = document.getElementById("f-cat").value;
-    const id = document.getElementById("f-id").value.trim() || "126";
-    const title = document.getElementById("f-title").value.trim() || "قسط نمبر " + id;
-    const pdf = document.getElementById("f-pdf").value.trim();
+    document.getElementById("gen-json-btn").addEventListener("click", () => {
+      const cat = document.getElementById("f-cat").value;
+      const id = document.getElementById("f-id").value.trim() || "item-1";
+      const title = document.getElementById("f-title").value.trim() || id;
+      const pdf = document.getElementById("f-pdf").value.trim();
+      const url = document.getElementById("f-url").value.trim();
+      const note = document.getElementById("f-note").value.trim();
 
-    const obj = { id, category: cat, title };
-    if (pdf) obj.pdf = pdf;
+      const obj = { id, category: cat, title };
+      if (pdf) obj.pdf = pdf;
+      if (url && /^https?:\/\//i.test(url)) obj.url = url;
+      if (note) obj.note = note;
 
-    const snippet = ",\n  " + JSON.stringify(obj, null, 2).replace(/\n/g, "\n  ");
-    const out = document.getElementById("json-output");
-    out.style.display = "block";
-    out.value = snippet;
-    out.select();
-    navigator.clipboard?.writeText(snippet);
-    document.getElementById("copy-msg").innerText = "کاپی ہو گیا! اب programs.json میں آخری } کے بعد اور ] سے پہلے پیسٹ کر دیں۔";
-  });
-</script>
-
+      const snippet = ",\n  " + JSON.stringify(obj, null, 2).replace(/\n/g, "\n  ");
+      const out = document.getElementById("json-output");
+      out.style.display = "block";
+      out.value = snippet;
+      out.select();
+      navigator.clipboard?.writeText(snippet);
+      document.getElementById("copy-msg").innerText = "کاپی ہو گیا! اب programs.json میں آخری ] سے پہلے پیسٹ کر دیں۔";
+    });
+  </script>
 </body>
 </html>
+
    
