@@ -122,12 +122,22 @@
   </div>
 </body>
 </html>
-[
-  {
-    "id": "112",
-    "category": "rajab",
-    "title": "قسط نمبر 112",
-    "pdf": "abu-umer-qist-112.pdf"
-  },
-  {
-    
+ <div id="programs-list" style="margin-top: 16px; text-align: right;"></div>
+
+<script>
+  fetch("./programs.json")
+    .then(res => res.json())
+    .then(items => {
+      const box = document.getElementById("programs-list");
+      box.innerHTML = items.map(item => `
+        <div style="border:1px solid rgba(230,184,76,0.4); border-radius:10px; padding:12px; margin-bottom:10px; background:#0e3b2e;">
+          <div style="font-weight:bold; color:#e6b84c; margin-bottom:6px;">${item.title}</div>
+          ${item.pdf ? `<a href="./${item.pdf}" target="_blank" style="color:#ffffff; text-decoration:underline;">PDF کھولیں</a>` : ""}
+        </div>
+      `).join("");
+    })
+    .catch(() => {
+      document.getElementById("programs-list").innerText = "پروگرامز لوڈ نہیں ہو سکے۔";
+    });
+</script>
+   
