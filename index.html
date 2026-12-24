@@ -120,28 +120,33 @@
       <a class="btn-secondary" href="https://gemini.google.com/share/842c9d8485d4b54e98e3215c9737fab1?skid=55c732fb-88e1-4efc-8a9f-9f460586c3c7" target="_blank" rel="noopener">جیمنائی لنک</a>
     </div>
   </div>
-<!-- ٹیبز اور قسطوں کا حصہ -->
-<div style="margin-top: 20px; text-align: right; direction: rtl;">
+<!-- ٹیبز اور قسطوں کا حصہ (لے آؤٹ فکس کے ساتھ) -->
+<div style="clear:both; width:100%; max-width:520px; margin:20px auto 0; text-align:right; direction:rtl; box-sizing:border-box;">
   <!-- نیا پیغام / قسط شامل کرنے کا بٹن -->
   <button id="toggle-form-btn" style="width:100%; background:#e6b84c; color:#0e3b2e; border:none; border-radius:8px; padding:12px; font-weight:bold; font-size:15px; cursor:pointer; margin-bottom:14px;">
     + نئی قسط / دینی پیغام شامل کریں
   </button>
+
   <!-- JSON جنریٹر فارم (شروع میں چھپا ہوا) -->
-  <div id="add-form-box" style="display:none; border:1px solid #e6b84c; border-radius:10px; padding:14px; margin-bottom:16px; background:#0b2f24;">
-    <div style="color:#e6b84c; font-weight:bold; margin-bottom:10px;">نئی قسط کا ڈیٹا تیار کریں</div>    
+  <div id="add-form-box" style="display:none; border:1px solid #e6b84c; border-radius:10px; padding:14px; margin-bottom:16px; background:#0b2f24; box-sizing:border-box;">
+    <div style="color:#e6b84c; font-weight:bold; margin-bottom:10px;">نئی قسط یا کتاب کا ڈیٹا تیار کریں</div>
+
     <label style="display:block; font-size:13px; color:#e6dfd1; margin-bottom:4px;">کیٹیگری منتخب کریں:</label>
-    <select id="f-cat" style="width:100%; padding:8px; border-radius:6px; border:1px solid #e6b84c; margin-bottom:10px;">
+    <select id="f-cat" style="width:100%; padding:8px; border-radius:6px; border:1px solid #e6b84c; margin-bottom:10px; box-sizing:border-box;">
       <option value="quran">قرآن مجید</option>
       <option value="rajab">تحقیقی سلسلہ (رجب)</option>
       <option value="salaf">اقوالِ سلف</option>
+      <option value="sihah">صحاحِ ستہ</option>
     </select>
-    <label style="display:block; font-size:13px; color:#e6dfd1; margin-bottom:4px;">قسط نمبر (id):</label>
-    <input id="f-id" type="text" placeholder="مثال: 126" style="width:100%; padding:8px; border-radius:6px; border:1px solid #e6b84c; margin-bottom:10px; box-sizing:border-box;">
+
+    <label style="display:block; font-size:13px; color:#e6dfd1; margin-bottom:4px;">قسط یا کتاب نمبر (id):</label>
+    <input id="f-id" type="text" placeholder="مثال: sihah-1 یا 126" style="width:100%; padding:8px; border-radius:6px; border:1px solid #e6b84c; margin-bottom:10px; box-sizing:border-box;">
+
     <label style="display:block; font-size:13px; color:#e6dfd1; margin-bottom:4px;">عنوان (title):</label>
-    <input id="f-title" type="text" placeholder="مثال: قسط نمبر 126: توبہ کی فضیلت" style="width:100%; padding:8px; border-radius:6px; border:1px solid #e6b84c; margin-bottom:10px; box-sizing:border-box;">
+    <input id="f-title" type="text" placeholder="مثال: صحیح البخاری" style="width:100%; padding:8px; border-radius:6px; border:1px solid #e6b84c; margin-bottom:10px; box-sizing:border-box;">
 
     <label style="display:block; font-size:13px; color:#e6dfd1; margin-bottom:4px;">PDF فائل کا نام (اختیاری):</label>
-    <input id="f-pdf" type="text" placeholder="مثال: abu-umer-qist-126.pdf" style="width:100%; padding:8px; border-radius:6px; border:1px solid #e6b84c; margin-bottom:12px; box-sizing:border-box;">
+    <input id="f-pdf" type="text" placeholder="مثال: sahih-al-bukhari.pdf" style="width:100%; padding:8px; border-radius:6px; border:1px solid #e6b84c; margin-bottom:12px; box-sizing:border-box;">
 
     <button id="gen-json-btn" style="width:100%; background:#ffffff; color:#0e3b2e; border:none; border-radius:6px; padding:10px; font-weight:bold; cursor:pointer;">
       JSON تیار اور کاپی کریں
@@ -153,13 +158,14 @@
 
   <!-- ٹیبز کے بٹن -->
   <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
-    <button class="tab-btn" data-cat="all" style="flex:1; padding:10px; border-radius:8px; border:1px solid #e6b84c; background:#e6b84c; color:#0e3b2e; font-weight:bold; cursor:pointer;">سب</button>
-    <button class="tab-btn" data-cat="quran" style="flex:1; padding:10px; border-radius:8px; border:1px solid #e6b84c; background:transparent; color:#f7f4eb; cursor:pointer;">قرآن مجید</button>
-    <button class="tab-btn" data-cat="rajab" style="flex:1; padding:10px; border-radius:8px; border:1px solid #e6b84c; background:transparent; color:#f7f4eb; cursor:pointer;">تحقیقی سلسلہ (رجب)</button>
-    <button class="tab-btn" data-cat="salaf" style="flex:1; padding:10px; border-radius:8px; border:1px solid #e6b84c; background:transparent; color:#f7f4eb; cursor:pointer;">اقوالِ سلف</button>
+    <button class="tab-btn" data-cat="all" style="flex:1 1 30%; padding:10px; border-radius:8px; border:1px solid #e6b84c; background:#e6b84c; color:#0e3b2e; font-weight:bold; cursor:pointer;">سب</button>
+    <button class="tab-btn" data-cat="quran" style="flex:1 1 30%; padding:10px; border-radius:8px; border:1px solid #e6b84c; background:transparent; color:#f7f4eb; cursor:pointer;">قرآن مجید</button>
+    <button class="tab-btn" data-cat="rajab" style="flex:1 1 30%; padding:10px; border-radius:8px; border:1px solid #e6b84c; background:transparent; color:#f7f4eb; cursor:pointer;">تحقیقی سلسلہ (رجب)</button>
+    <button class="tab-btn" data-cat="salaf" style="flex:1 1 45%; padding:10px; border-radius:8px; border:1px solid #e6b84c; background:transparent; color:#f7f4eb; cursor:pointer;">اقوالِ سلف</button>
+    <button class="tab-btn" data-cat="sihah" style="flex:1 1 45%; padding:10px; border-radius:8px; border:1px solid #e6b84c; background:transparent; color:#f7f4eb; cursor:pointer;">صحاحِ ستہ</button>
   </div>
 
-  <!-- قسطوں کی فہرست -->
+  <!-- قسطوں / کتابوں کی فہرست -->
   <div id="programs-list"></div>
 </div>
 
@@ -170,7 +176,7 @@
     const box = document.getElementById("programs-list");
     const filtered = cat === "all" ? allItems : allItems.filter(i => i.category === cat);
     if (!filtered.length) {
-      box.innerHTML = `<div style="color:#e6dfd1; font-size:14px; padding:10px; text-align:center;">اس سیکشن میں ابھی کوئی قسط شامل نہیں ہے۔</div>`;
+      box.innerHTML = `<div style="color:#e6dfd1; font-size:14px; padding:10px; text-align:center;">اس سیکشن میں ابھی کوئی مواد شامل نہیں ہے۔</div>`;
       return;
     }
     box.innerHTML = filtered.map(item => `
@@ -181,7 +187,6 @@
     `).join("");
   }
 
-  // programs.json لوڈ کریں
   fetch("./programs.json")
     .then(r => r.json())
     .then(items => {
@@ -192,7 +197,6 @@
       document.getElementById("programs-list").innerText = "پروگرامز لوڈ نہیں ہو سکے۔";
     });
 
-  // ٹیبز پر کلک
   document.querySelectorAll(".tab-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".tab-btn").forEach(b => {
@@ -207,13 +211,11 @@
     });
   });
 
-  // فارم کھولنے/بند کرنے کا بٹن
   document.getElementById("toggle-form-btn").addEventListener("click", () => {
     const f = document.getElementById("add-form-box");
     f.style.display = f.style.display === "none" ? "block" : "none";
   });
 
-  // JSON جنریٹ اور کاپی
   document.getElementById("gen-json-btn").addEventListener("click", () => {
     const cat = document.getElementById("f-cat").value;
     const id = document.getElementById("f-id").value.trim() || "126";
