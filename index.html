@@ -43,18 +43,12 @@
       border: 1px solid var(--gold);
       flex-shrink: 0;
     }
-    .site-header h1 {
-      margin: 0;
-      font-size: 1.35rem;
-    }
-    .site-header p {
-      margin: 2px 0 0;
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
+    .site-header h1 { margin: 0; font-size: 1.35rem; }
+    .site-header p { margin: 2px 0 0; font-size: 0.92rem; color: var(--muted); }
     .social-bar {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 10px;
       padding: 12px 18px;
       background: #0a2c20;
@@ -67,26 +61,17 @@
       font-weight: 700;
       font-size: 0.92rem;
     }
-    .fb-btn {
-      background: var(--gold);
-      color: #0f3d2e;
-    }
-    .wa-btn {
-      background: var(--cream);
-      color: #0f3d2e;
-    }
-    .wrap {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 18px;
-    }
-    .tabs {
+    .fb-btn { background: var(--gold); color: #0f3d2e; }
+    .wa-btn { background: var(--cream); color: #0f3d2e; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 18px; }
+    .tabs, .topic-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
-    .tab-btn {
+    .topic-bar { display: none; }
+    .tab-btn, .topic-btn {
       background: var(--panel);
       color: var(--cream);
       border: 1px solid rgba(201, 162, 77, 0.45);
@@ -95,7 +80,7 @@
       cursor: pointer;
       font-size: 0.9rem;
     }
-    .tab-btn.active {
+    .tab-btn.active, .topic-btn.active {
       background: var(--gold);
       color: #0f3d2e;
       font-weight: 700;
@@ -107,16 +92,8 @@
       padding: 14px 16px;
       margin-bottom: 12px;
     }
-    .card-title {
-      font-weight: 700;
-      font-size: 1.05rem;
-      margin-bottom: 6px;
-    }
-    .card-note {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 8px;
-    }
+    .card-title { font-weight: 700; font-size: 1.05rem; margin-bottom: 6px; }
+    .card-note { color: var(--muted); font-size: 0.92rem; margin-bottom: 6px; }
     .links a {
       display: inline-block;
       margin-left: 12px;
@@ -133,10 +110,7 @@
       border-radius: 8px;
       cursor: pointer;
     }
-    #add-form-box {
-      display: none;
-      margin-top: 12px;
-    }
+    #add-form-box { display: none; margin-top: 12px; }
     #add-form-box input, #add-form-box select {
       width: 100%;
       padding: 8px 10px;
@@ -149,7 +123,7 @@
     #json-output {
       display: none;
       width: 100%;
-      min-height: 120px;
+      min-height: 130px;
       margin-top: 8px;
       direction: ltr;
       background: #071812;
@@ -178,10 +152,19 @@
       <button class="tab-btn active" data-cat="all">سب</button>
       <button class="tab-btn" data-cat="quran">قرآن مجید</button>
       <button class="tab-btn" data-cat="hadith">احادیث</button>
-      <button class="tab-btn" data-cat="rajab">تحقیقی سلسلہ (رجب)</button>
+      <button class="tab-btn" data-cat="rajab">تحقیقی سلسلہ</button>
       <button class="tab-btn" data-cat="salaf">اقوالِ سلف</button>
       <button class="tab-btn" data-cat="sihah">صحاحِ ستہ</button>
       <button class="tab-btn" style="flex-basis:100%;" data-cat="tafsir">تفسیر ابن کثیر</button>
+    </div>
+
+    <div id="topic-bar" class="topic-bar" aria-label="تحقیقی سلسلہ کے موضوعات">
+      <button class="topic-btn active" data-topic="all">تمام موضوعات</button>
+      <button class="topic-btn" data-topic="رجب">رجب</button>
+      <button class="topic-btn" data-topic="شعبان">شعبان</button>
+      <button class="topic-btn" data-topic="عقیدہ">عقیدہ</button>
+      <button class="topic-btn" data-topic="سیرت">سیرت</button>
+      <button class="topic-btn" data-topic="فضائل">فضائل</button>
     </div>
 
     <div id="programs-list"></div>
@@ -189,16 +172,17 @@
     <button id="toggle-form-btn" class="tool-toggle" type="button">نئی اینٹری کا JSON بنائیں</button>
     <div id="add-form-box" class="card">
       <select id="f-cat">
+        <option value="rajab">rajab (تحقیقی سلسلہ)</option>
         <option value="quran">quran</option>
         <option value="hadith">hadith</option>
-        <option value="rajab">rajab</option>
         <option value="salaf">salaf</option>
         <option value="sihah">sihah</option>
         <option value="tafsir">tafsir</option>
       </select>
-      <input id="f-id" placeholder="ID (مثلاً qist-113)">
+      <input id="f-topic" placeholder="موضوع (مثلاً رجب، شعبان، عقیدہ، سیرت، فضائل)">
+      <input id="f-id" placeholder="ID (مثلاً qist-114)">
       <input id="f-title" placeholder="عنوان">
-      <input id="f-pdf" placeholder="PDF فائل کا نام (مثلاً abu-umer-qist-112.pdf)">
+      <input id="f-pdf" placeholder="PDF فائل کا نام (مثلاً abu-umer-qist-114.pdf)">
       <input id="f-url" placeholder="HTTPS لنک">
       <input id="f-note" placeholder="مختصر نوٹ">
       <button id="gen-json-btn" class="tab-btn active" type="button">JSON بنائیں اور کاپی کریں</button>
@@ -209,17 +193,33 @@
 
   <script>
     let allItems = [];
+    let currentCat = "all";
+    let currentTopic = "all";
 
-    function renderItems(cat) {
+    function renderItems() {
       const box = document.getElementById("programs-list");
-      const filtered = cat === "all" ? allItems : allItems.filter(i => i.category === cat);
+      const topicBar = document.getElementById("topic-bar");
+      topicBar.style.display = currentCat === "rajab" ? "flex" : "none";
+
+      const filtered = allItems.filter(i => {
+        if (currentCat !== "all" && i.category !== currentCat) return false;
+        if (currentCat === "rajab" && currentTopic !== "all") {
+          const itemTopic = (i.topic || "").trim();
+          const itemNote = (i.note || "").trim();
+          if (itemTopic !== currentTopic && !itemNote.includes(currentTopic)) return false;
+        }
+        return true;
+      });
+
       if (!filtered.length) {
-        box.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">اس سیکشن میں ابھی کوئی مواد شامل نہیں ہے۔</div>';
+        box.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">اس سیکشن یا موضوع میں ابھی کوئی مواد شامل نہیں ہے۔</div>';
         return;
       }
+
       box.innerHTML = filtered.map(item => `
         <div class="card">
           <div class="card-title">${item.title || ""}</div>
+          ${item.topic ? `<div class="card-note">موضوع: ${item.topic}</div>` : ""}
           ${item.note ? `<div class="card-note">${item.note}</div>` : ""}
           <div class="links">
             ${item.pdf ? `<a href="./${item.pdf}" target="_blank" rel="noopener">PDF کھولیں</a>` : ""}
@@ -233,7 +233,7 @@
       .then(r => r.json())
       .then(items => {
         allItems = Array.isArray(items) ? items : [];
-        renderItems("all");
+        renderItems();
       })
       .catch(() => {
         document.getElementById("programs-list").innerHTML =
@@ -244,7 +244,19 @@
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn[data-cat]").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        renderItems(btn.dataset.cat);
+        currentCat = btn.dataset.cat;
+        currentTopic = "all";
+        document.querySelectorAll(".topic-btn").forEach(t => t.classList.toggle("active", t.dataset.topic === "all"));
+        renderItems();
+      });
+    });
+
+    document.querySelectorAll(".topic-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".topic-btn").forEach(t => t.classList.remove("active"));
+        btn.classList.add("active");
+        currentTopic = btn.dataset.topic;
+        renderItems();
       });
     });
 
@@ -255,6 +267,7 @@
 
     document.getElementById("gen-json-btn").addEventListener("click", () => {
       const category = document.getElementById("f-cat").value;
+      const topic = document.getElementById("f-topic").value.trim();
       const id = document.getElementById("f-id").value.trim() || "item-1";
       const title = document.getElementById("f-title").value.trim() || id;
       const pdf = document.getElementById("f-pdf").value.trim();
@@ -262,6 +275,7 @@
       const note = document.getElementById("f-note").value.trim();
 
       const obj = { id, category, title };
+      if (topic) obj.topic = topic;
       if (pdf) obj.pdf = pdf;
       if (url && /^https?:\/\//i.test(url)) obj.url = url;
       if (note) obj.note = note;
@@ -277,5 +291,6 @@
   </script>
 </body>
 </html>
+
 
    
