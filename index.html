@@ -74,6 +74,47 @@
     .tab-btn, .topic-btn {
       background: var(--panel);
       color: var(--cream);
+      border: 1px solid rgba(201, 162, 77, 0.45);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .tab-btn.active, .topic-btn.active {
+      background: var(--gold);
+      color: #0f3d2e;
+      border-color: var(--gold);
+    }
+    .search-box {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(201, 162, 77, 0.45);
+      background: var(--panel);
+      color: var(--cream);
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+    .search-box::placeholder { color: var(--muted); }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid rgba(201, 162, 77, 0.35);
+      border-radius: 12px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
     .card-logo {
       width: 56px;
@@ -83,5 +124,214 @@
       border: 1px solid var(--gold);
       flex-shrink: 0;
     }
+    .card-title { margin: 0; font-size: 1.08rem; color: var(--accent); }
+    .card-meta { font-size: 0.84rem; color: var(--muted); }
+    .card-desc { margin: 0; font-size: 0.95rem; color: var(--cream); }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: var(--gold);
+      color: #0f3d2e;
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid rgba(201, 162, 77, 0.55);
+    }
+    .empty {
+      text-align: center;
+      padding: 28px 16px;
+      background: var(--panel);
+      border-radius: 12px;
+      border: 1px dashed rgba(201, 162, 77, 0.45);
+      color: var(--muted);
+    }
   </style>
 </head>
+<body>
+  <header class="site-header">
+    <img src="./logo.jpg" alt="ہم ہیں قرآن واحادیث والے">
+    <div>
+      <h1>ہم ہیں قرآن واحادیث والے</h1>
+      <p>مستند کتاب و سنت اور فہمِ سلف کا ترجمان</p>
+    </div>
+  </header>
+
+  <nav class="social-bar" aria-label="سوشل لنکس">
+    <a class="social-btn fb-btn" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">فیس بک پیج</a>
+    <a class="social-btn wa-btn" href="https://abuuumer127-ui.github.io/quran-ahadees-/" target="_blank" rel="noopener noreferrer">ویب سائٹ لنک</a>
+  </nav>
+
+  <main class="wrap">
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="all" type="button">سب</button>
+      <button class="tab-btn" data-tab="pdf" type="button">PDF</button>
+      <button class="tab-btn" data-tab="topics" type="button">موضوعات</button>
+    </div>
+
+    <div class="topic-bar" id="topicBar"></div>
+
+    <input class="search-box" id="searchInput" type="search" placeholder="عنوان، موضوع یا قسط تلاش کریں...">
+
+    <section class="cards" id="cardsContainer" aria-live="polite"></section>
+  </main>
+
+  <script>
+    const state = {
+      items: [],
+      tab: 'all',
+      topic: 'all',
+      query: ''
+    };
+
+    const cardsEl = document.getElementById('cardsContainer');
+    const topicBarEl = document.getElementById('topicBar');
+    const searchEl = document.getElementById('searchInput');
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function normalizeUrl(url) {
+      if (!url) return '';
+      if (/^https?:\/\//i.test(url)) return url;
+      return './' + String(url).replace(/^\.?\//, '');
+    }
+
+    function buildTopics() {
+      const topics = [...new Set(state.items.map(x => (x.topic || x.category || '').trim()).filter(Boolean))];
+      topicBarEl.innerHTML = '';
+      if (!topics.length) return;
+
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = 'topic-btn' + (state.topic === 'all' ? ' active' : '');
+      allBtn.textContent = 'تمام موضوعات';
+      allBtn.onclick = () => {
+        state.topic = 'all';
+        buildTopics();
+        renderCards();
+      };
+      topicBarEl.appendChild(allBtn);
+
+      topics.forEach(t => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'topic-btn' + (state.topic === t ? ' active' : '');
+        btn.textContent = t;
+        btn.onclick = () => {
+          state.topic = t;
+          buildTopics();
+          renderCards();
+        };
+        topicBarEl.appendChild(btn);
+      });
+    }
+
+    function getItemUrl(item) {
+      return normalizeUrl(item.url || item.link || item.facebook || item.pdf || '');
+    }
+
+    function isPdfItem(item, url) {
+      const type = String(item.type || item.format || '').toLowerCase();
+      return type === 'pdf' || /\.pdf(\?|$)/i.test(url) || Boolean(item.pdf);
+    }
+
+    function renderCards() {
+      const q = state.query.trim().toLowerCase();
+
+      const filtered = state.items.filter(item => {
+        const url = getItemUrl(item);
+        const pdf = isPdfItem(item, url);
+        const topic = (item.topic || item.category || '').trim();
+
+        if (state.tab === 'pdf' && !pdf) return false;
+        if (state.tab === 'topics' && state.topic !== 'all' && topic !== state.topic) return false;
+
+        if (!q) return true;
+        const hay = [
+          item.title,
+          item.name,
+          item.description,
+          item.summary,
+          topic
+        ].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (!filtered.length) {
+        cardsEl.innerHTML = '<div class="empty">کوئی مواد نہیں ملا۔</div>';
+        return;
+      }
+
+      cardsEl.innerHTML = filtered.map(item => {
+        const title = escapeHtml(item.title || item.name || 'بغیر عنوان');
+        const desc = escapeHtml(item.description || item.summary || '');
+        const topic = escapeHtml(item.topic || item.category || '');
+        const url = escapeHtml(getItemUrl(item));
+        const imgSrc = escapeHtml(normalizeUrl(item.image || item.logo || 'logo.jpg'));
+
+        return `
+          <article class="card">
+            <div class="card-top">
+              <img class="card-logo" src="${imgSrc}" alt="${title}" loading="lazy" onerror="this.onerror=null;this.src='./logo.jpg';">
+              <div>
+                <h2 class="card-title">${title}</h2>
+                ${topic ? `<div class="card-meta">${topic}</div>` : ''}
+              </div>
+            </div>
+            ${desc ? `<p class="card-desc">${desc}</p>` : ''}
+            <div class="card-actions">
+              ${url ? `<a class="btn" href="${url}" target="_blank" rel="noopener noreferrer">کھولیں</a>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.tab = btn.dataset.tab;
+        topicBarEl.style.display = state.tab === 'topics' ? 'flex' : 'none';
+        renderCards();
+      });
+    });
+
+    searchEl.addEventListener('input', () => {
+      state.query = searchEl.value;
+      renderCards();
+    });
+
+    async function loadPrograms() {
+      try {
+        const res = await fetch('./programs.json?v=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        state.items = Array.isArray(data) ? data : (Array.isArray(data.programs) ? data.programs : []);
+        buildTopics();
+        renderCards();
+      } catch (err) {
+        cardsEl.innerHTML = `<div class="empty">ڈیٹا لوڈ کرنے میں مسئلہ آیا: ${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    loadPrograms();
+  </script>
+</body>
+</html>
