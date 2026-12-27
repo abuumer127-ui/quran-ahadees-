@@ -14,67 +14,74 @@
     "note": "مستند کتاب و سنت اور فہمِ سلف"
   },
   {
-    "id": "sihah-1",
-    "category": "sihah",
-    "title": "صحیح البخاری",
-    "note": "اردو سرچ سافٹ ویئر لنک (جلد نیا لنک شامل کریں)",
-    "url": "https://sunnah.com/bukhari"
-  },
-  {
-    "id": "sihah-2",
-    "category": "sihah",
-    "title": "صحیح مسلم",
-    "note": "اردو سرچ سافٹ ویئر لنک (جلد نیا لنک شامل کریں)",
-    "url": "https://sunnah.com/muslim"
-  },
-  {
-    "id": "sihah-3",
-    "category": "sihah",
-    "title": "سنن ابی داؤد",
-    "note": "اردو سرچ سافٹ ویئر لنک (جلد نیا لنک شامل کریں)",
-    "url": "https://sunnah.com/abudawud"
-  },
-  {
-    "id": "sihah-4",
-    "category": "sihah",
-    "title": "جامع الترمذی",
-    "note": "اردو سرچ سافٹ ویئر لنک (جلد نیا لنک شامل کریں)",
-    "url": "https://sunnah.com/tirmidhi"
-  },
-  {
-    "id": "sihah-5",
-    "category": "sihah",
-    "title": "سنن النسائی",
-    "note": "اردو سرچ سافٹ ویئر لنک (جلد نیا لنک شامل کریں)",
-    "url": "https://sunnah.com/nasai"
-  },
-  {
-    "id": "sihah-6",
-    "category": "sihah",
-    "title": "سنن ابن ماجہ",
-    "note": "اردو سرچ سافٹ ویئر لنک (جلد نیا لنک شامل کریں)",
-    "url": "https://sunnah.com/ibnmajah"
-  },
-  {
-    "id": "tafsir-ibn-kathir",
-    "category": "tafsir",
-    "title": "تفسیر ابن کثیر",
-    "note": "قرآن و احادیث کے ساتھ منسلک حوالہ",
-    "url": "https://quran.com/"
-  },
-  {
     "id": "quran-main",
     "category": "quran",
-    "title": "قرآن مجید",
-    "note": "اردو سرچ سافٹ ویئر لنک",
-    "url": "https://quran.com/"
+    "title": "قرآن مجید و تفسیر (اردو)",
+    "note": "اردو ترجمہ و تفسیر",
+    "url": "https://islamicurdubooks.com/quran/index.php"
   },
   {
     "id": "ayat-1",
     "category": "quran",
     "title": "منتخب آیت",
     "note": "قرآن و احادیث کے ساتھ منسلک حوالہ",
-    "url": "https://quran.com/"
+    "url": "https://islamicurdubooks.com/quran/index.php"
+  },
+  {
+    "id": "tafsir-ibn-kathir",
+    "category": "tafsir",
+    "title": "تفسیر ابن کثیر (اردو)",
+    "note": "اردو ترجمہ و تفسیر",
+    "url": "https://islamicurdubooks.com/quran/index.php"
+  },
+  {
+    "id": "sihah-1",
+    "category": "sihah",
+    "title": "صحیح البخاری",
+    "note": "اردو مجموعہ حدیث",
+    "url": "https://islamicurdubooks.com/hadith/index.php?bookid=1"
+  },
+  {
+    "id": "sihah-2",
+    "category": "sihah",
+    "title": "صحیح مسلم",
+    "note": "اردو مجموعہ حدیث",
+    "url": "https://islamicurdubooks.com/hadith/index.php?bookid=2"
+  },
+  {
+    "id": "sihah-3",
+    "category": "sihah",
+    "title": "سنن ابی داؤد",
+    "note": "اردو مجموعہ حدیث",
+    "url": "https://islamicurdubooks.com/hadith/index.php?bookid=3"
+  },
+  {
+    "id": "sihah-4",
+    "category": "sihah",
+    "title": "جامع الترمذی",
+    "note": "اردو مجموعہ حدیث",
+    "url": "https://islamicurdubooks.com/hadith/index.php?bookid=4"
+  },
+  {
+    "id": "sihah-5",
+    "category": "sihah",
+    "title": "سنن النسائی",
+    "note": "اردو مجموعہ حدیث",
+    "url": "https://islamicurdubooks.com/hadith/index.php?bookid=5"
+  },
+  {
+    "id": "sihah-6",
+    "category": "sihah",
+    "title": "سنن ابن ماجہ",
+    "note": "اردو مجموعہ حدیث",
+    "url": "https://islamicurdubooks.com/hadith/index.php?bookid=6"
+  },
+  {
+    "id": "istalahat-hadith",
+    "category": "sihah",
+    "title": "اصطلاحاتِ حدیث",
+    "note": "اردو حوالہ",
+    "url": "https://islamicurdubooks.com/istalahat_hadith.php"
   },
   {
     "id": "qist-01",
@@ -85,4 +92,3 @@
     "note": "مستند کتاب و سنت اور فہمِ سلف"
   }
 ]
-
