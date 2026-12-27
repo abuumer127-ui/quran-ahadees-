@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ہم ہیں قرآن و احادیث والے</title>
-  <meta property="og:title" content="ہم ہیں قرآن و احادیث والے">
+  <title>ہم ہیں قرآن واحادیث والے</title>
+  <meta property="og:title" content="ہم ہیں قرآن واحادیث والے">
   <meta property="og:description" content="مستند کتاب و سنت اور فہمِ سلف کا ترجمان">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://abuuumer127-ui.github.io/quran-ahadees-/">
-  <meta property="og:image" content="https://abuuumer127-ui.github.io/quran-ahadees-/1798090049888.jpg">
-  <link rel="icon" type="image/jpeg" href="./1798090049888.jpg">
+  <meta property="og:image" content="https://abuuumer127-ui.github.io/quran-ahadees-/logo.jpg">
+  <link rel="icon" type="image/jpeg" href="./logo.jpg">
   <style>
     :root {
       --bg: #0b241b;
@@ -74,223 +74,14 @@
     .tab-btn, .topic-btn {
       background: var(--panel);
       color: var(--cream);
-      border: 1px solid rgba(201, 162, 77, 0.45);
-      padding: 8px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.9rem;
     }
-    .tab-btn.active, .topic-btn.active {
-      background: var(--gold);
-      color: #0f3d2e;
-      font-weight: 700;
-    }
-    .card {
-      background: var(--panel);
-      border: 1px solid rgba(201, 162, 77, 0.3);
+    .card-logo {
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
       border-radius: 10px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
-    }
-    .card-title { font-weight: 700; font-size: 1.05rem; margin-bottom: 6px; }
-    .card-note { color: var(--muted); font-size: 0.92rem; margin-bottom: 6px; }
-    .links a {
-      display: inline-block;
-      margin-left: 12px;
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
-    }
-    .tool-toggle {
-      margin-top: 22px;
-      background: transparent;
-      color: var(--muted);
-      border: 1px dashed rgba(201, 162, 77, 0.5);
-      padding: 8px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    #add-form-box { display: none; margin-top: 12px; }
-    #add-form-box input, #add-form-box select {
-      width: 100%;
-      padding: 8px 10px;
-      margin-bottom: 8px;
-      border-radius: 6px;
       border: 1px solid var(--gold);
-      background: #0b241b;
-      color: var(--cream);
-    }
-    #json-output {
-      display: none;
-      width: 100%;
-      min-height: 130px;
-      margin-top: 8px;
-      direction: ltr;
-      background: #071812;
-      color: #e7f5ee;
-      border-radius: 6px;
-      padding: 10px;
+      flex-shrink: 0;
     }
   </style>
 </head>
-<body>
-  <header class="site-header">
-    <img src="./1798090049888.jpg" alt="ہم ہیں قرآن و احادیث والے لوگو">
-    <div>
-      <h1>ہم ہیں قرآن و احادیث والے</h1>
-      <p>مستند کتاب و سنت اور فہمِ سلف کا ترجمان</p>
-    </div>
-  </header>
-
-  <nav class="social-bar" aria-label="سوشل روابط">
-    <a class="social-btn fb-btn" href="https://www.facebook.com/share/1My47ujM89/" target="_blank" rel="noopener">فیس بک پیج</a>
-    <a class="social-btn wa-btn" href="https://chat.whatsapp.com/HPYdL1kSdSh7IZ5sV31JPC?s=cl&p=a&iam=2" target="_blank" rel="noopener">واٹس ایپ گروپ</a>
-  </nav>
-
-  <main class="wrap">
-    <div class="tabs">
-      <button class="tab-btn active" data-cat="all">سب</button>
-      <button class="tab-btn" data-cat="quran">قرآن مجید</button>
-      <button class="tab-btn" data-cat="hadith">احادیث</button>
-      <button class="tab-btn" data-cat="rajab">تحقیقی سلسلہ</button>
-      <button class="tab-btn" data-cat="salaf">اقوالِ سلف</button>
-      <button class="tab-btn" data-cat="sihah">صحاحِ ستہ</button>
-      <button class="tab-btn" style="flex-basis:100%;" data-cat="tafsir">تفسیر ابن کثیر</button>
-    </div>
-
-    <div id="topic-bar" class="topic-bar" aria-label="تحقیقی سلسلہ کے موضوعات">
-      <button class="topic-btn active" data-topic="all">تمام موضوعات</button>
-      <button class="topic-btn" data-topic="رجب">رجب</button>
-      <button class="topic-btn" data-topic="شعبان">شعبان</button>
-      <button class="topic-btn" data-topic="عقیدہ">عقیدہ</button>
-      <button class="topic-btn" data-topic="سیرت">سیرت</button>
-      <button class="topic-btn" data-topic="فضائل">فضائل</button>
-    </div>
-
-    <div id="programs-list"></div>
-
-    <button id="toggle-form-btn" class="tool-toggle" type="button">نئی اینٹری کا JSON بنائیں</button>
-    <div id="add-form-box" class="card">
-      <select id="f-cat">
-        <option value="rajab">rajab (تحقیقی سلسلہ)</option>
-        <option value="quran">quran</option>
-        <option value="hadith">hadith</option>
-        <option value="salaf">salaf</option>
-        <option value="sihah">sihah</option>
-        <option value="tafsir">tafsir</option>
-      </select>
-      <input id="f-topic" placeholder="موضوع (مثلاً رجب، شعبان، عقیدہ، سیرت، فضائل)">
-      <input id="f-id" placeholder="ID (مثلاً qist-114)">
-      <input id="f-title" placeholder="عنوان">
-      <input id="f-pdf" placeholder="PDF فائل کا نام (مثلاً abu-umer-qist-114.pdf)">
-      <input id="f-url" placeholder="HTTPS لنک">
-      <input id="f-note" placeholder="مختصر نوٹ">
-      <button id="gen-json-btn" class="tab-btn active" type="button">JSON بنائیں اور کاپی کریں</button>
-      <div id="copy-msg" class="card-note"></div>
-      <textarea id="json-output" readonly></textarea>
-    </div>
-  </main>
-
-  <script>
-    let allItems = [];
-    let currentCat = "all";
-    let currentTopic = "all";
-
-    function renderItems() {
-      const box = document.getElementById("programs-list");
-      const topicBar = document.getElementById("topic-bar");
-      topicBar.style.display = currentCat === "rajab" ? "flex" : "none";
-
-      const filtered = allItems.filter(i => {
-        if (currentCat !== "all" && i.category !== currentCat) return false;
-        if (currentCat === "rajab" && currentTopic !== "all") {
-          const itemTopic = (i.topic || "").trim();
-          const itemNote = (i.note || "").trim();
-          if (itemTopic !== currentTopic && !itemNote.includes(currentTopic)) return false;
-        }
-        return true;
-      });
-
-      if (!filtered.length) {
-        box.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">اس سیکشن یا موضوع میں ابھی کوئی مواد شامل نہیں ہے۔</div>';
-        return;
-      }
-
-      box.innerHTML = filtered.map(item => `
-        <div class="card">
-          <div class="card-title">${item.title || ""}</div>
-          ${item.topic ? `<div class="card-note">موضوع: ${item.topic}</div>` : ""}
-          ${item.note ? `<div class="card-note">${item.note}</div>` : ""}
-          <div class="links">
-            ${item.pdf ? `<a href="./${item.pdf}" target="_blank" rel="noopener">PDF کھولیں</a>` : ""}
-            ${item.url ? `<a href="${item.url}" target="_blank" rel="noopener">سرچ / لنک کھولیں</a>` : ""}
-          </div>
-        </div>
-      `).join("");
-    }
-
-    fetch("./programs.json")
-      .then(r => r.json())
-      .then(items => {
-        allItems = Array.isArray(items) ? items : [];
-        renderItems();
-      })
-      .catch(() => {
-        document.getElementById("programs-list").innerHTML =
-          '<div class="card" style="text-align:center;">پروگرامز لوڈ نہیں ہو سکے۔</div>';
-      });
-
-    document.querySelectorAll(".tab-btn[data-cat]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn[data-cat]").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentCat = btn.dataset.cat;
-        currentTopic = "all";
-        document.querySelectorAll(".topic-btn").forEach(t => t.classList.toggle("active", t.dataset.topic === "all"));
-        renderItems();
-      });
-    });
-
-    document.querySelectorAll(".topic-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".topic-btn").forEach(t => t.classList.remove("active"));
-        btn.classList.add("active");
-        currentTopic = btn.dataset.topic;
-        renderItems();
-      });
-    });
-
-    document.getElementById("toggle-form-btn").addEventListener("click", () => {
-      const f = document.getElementById("add-form-box");
-      f.style.display = f.style.display === "block" ? "none" : "block";
-    });
-
-    document.getElementById("gen-json-btn").addEventListener("click", () => {
-      const category = document.getElementById("f-cat").value;
-      const topic = document.getElementById("f-topic").value.trim();
-      const id = document.getElementById("f-id").value.trim() || "item-1";
-      const title = document.getElementById("f-title").value.trim() || id;
-      const pdf = document.getElementById("f-pdf").value.trim();
-      const url = document.getElementById("f-url").value.trim();
-      const note = document.getElementById("f-note").value.trim();
-
-      const obj = { id, category, title };
-      if (topic) obj.topic = topic;
-      if (pdf) obj.pdf = pdf;
-      if (url && /^https?:\/\//i.test(url)) obj.url = url;
-      if (note) obj.note = note;
-
-      const snippet = ",\n  " + JSON.stringify(obj, null, 2).replace(/\n/g, "\n  ");
-      const out = document.getElementById("json-output");
-      out.style.display = "block";
-      out.value = snippet;
-      out.select();
-      navigator.clipboard?.writeText(snippet);
-      document.getElementById("copy-msg").innerText = "programs.json کاپی ہو گیا! اب ] سے پہلے پیسٹ کر دیں۔";
-    });
-  </script>
-</body>
-</html>
-
-
-   
